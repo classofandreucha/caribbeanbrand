@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caribbean Paper — Strategy 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #111110;
+  --ink-70:     rgba(17,17,16,0.7);
+  --ink-40:     rgba(17,17,16,0.4);
+  --ink-12:     rgba(17,17,16,0.12);
+  --ink-06:     rgba(17,17,16,0.06);
+  --canvas:     #F2F0EB;
+  --surface:    #FAFAF8;
+  --white:      #FFFFFF;
+
+  --g:          #1B6B50;
+  --g-dark:     #0D4433;
+  --g-mid:      #2D9970;
+  --g-soft:     #E4F2EC;
+  --g-xsoft:    #F0F8F4;
+
+  --sand:       #A89070;
+  --sand-soft:  #F5F0E8;
+  --rust:       #B05430;
+  --rust-soft:  #F5EAE4;
+  --blue:       #2C5282;
+  --blue-soft:  #E8EFF8;
+  --purple:     #5B4B8A;
+  --purple-soft:#EEEAF8;
+
+  --r: 14px;
+  --r-sm: 8px;
+  --r-xs: 6px;
+  --r-pill: 100px;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--ink-12); border-radius: 3px; }
+
+/* ── SIDEBAR NAV ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: 220px;
+  background: var(--white);
+  border-right: 1px solid var(--ink-06);
+  display: flex; flex-direction: column;
+  z-index: 200;
+  padding: 0;
+}
+.sidebar-logo {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--ink-06);
+}
+.logo-mark {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px;
+}
+.logo-dot {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--g);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-dot svg { width: 14px; height: 14px; fill: white; }
+.logo-name {
+  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); line-height: 1.2;
+}
+.logo-sub { font-size: 10px; color: var(--ink-40); font-weight: 400; }
+.sidebar-badge {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--g-soft); color: var(--g-dark);
+  display: inline-block; padding: 3px 8px; border-radius: var(--r-pill);
+  margin-top: 10px;
+}
+.nav-list {
+  flex: 1; padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  border: none; background: none; width: 100%; text-align: left;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--ink-06); }
+.nav-item.active { background: var(--g-soft); }
+.nav-icon {
+  width: 18px; height: 18px; border-radius: 5px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 10px;
+}
+.nav-item.active .nav-icon { background: var(--g); }
+.nav-label {
+  font-size: 12.5px; font-weight: 500; color: var(--ink-70);
+}
+.nav-item.active .nav-label { color: var(--g-dark); font-weight: 600; }
+.nav-num {
+  margin-left: auto; font-size: 10px; color: var(--ink-40);
+  background: var(--ink-06); padding: 1px 6px; border-radius: 99px;
+}
+.nav-item.active .nav-num { background: var(--g); color: white; }
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--ink-06);
+}
+.sidebar-footer p { font-size: 10px; color: var(--ink-40); line-height: 1.5; }
+
+/* ── MOBILE TOP BAR ── */
+.topbar {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  background: var(--white);
+  border-bottom: 1px solid var(--ink-06);
+  height: 56px;
+  align-items: center; justify-content: space-between;
+  padding: 0 20px;
+}
+.topbar-logo { font-size: 13px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.topbar-logo-dot { width: 22px; height: 22px; border-radius: 6px; background: var(--g); display: flex; align-items: center; justify-content: center; }
+.topbar-logo-dot svg { width: 11px; height: 11px; fill: white; }
+.hamburger {
+  width: 36px; height: 36px; border-radius: 8px; background: var(--ink-06);
+  border: none; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+}
+.hamburger span { display: block; width: 16px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: all 0.2s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+/* ── MOBILE DRAWER ── */
+.mobile-drawer {
+  display: none;
+  position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+  background: var(--white); z-index: 250;
+  padding: 16px 12px;
+  flex-direction: column; gap: 2px;
+  overflow-y: auto;
+  transform: translateY(-8px); opacity: 0;
+  transition: all 0.2s var(--ease);
+}
+.mobile-drawer.open { transform: translateY(0); opacity: 1; }
+
+/* ── MAIN CONTENT ── */
+.main {
+  margin-left: 220px;
+  min-height: 100vh;
+  padding: 0;
+}
+.section { display: none; padding: 40px 48px 80px; }
+.section.active { display: block; }
+
+/* ── ANIMATIONS ── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section.active .anim-1 { animation: up 0.5s var(--ease) both; }
+.section.active .anim-2 { animation: up 0.5s var(--ease) 0.07s both; }
+.section.active .anim-3 { animation: up 0.5s var(--ease) 0.14s both; }
+.section.active .anim-4 { animation: up 0.5s var(--ease) 0.21s both; }
+.section.active .anim-5 { animation: up 0.5s var(--ease) 0.28s both; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ink-12);
+  margin-bottom: 36px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+}
+.page-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--g); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.page-eyebrow::before {
+  content: ''; display: block;
+  width: 20px; height: 1.5px; background: var(--g);
+}
+.page-title {
+  font-size: clamp(24px, 3vw, 36px); font-weight: 700; letter-spacing: -0.03em;
+  color: var(--ink); line-height: 1.15;
+}
+.page-desc { font-size: 13px; color: var(--ink-40); margin-top: 8px; max-width: 460px; }
+.page-header-right { flex-shrink: 0; }
+
+/* ── HERO CARD ── */
+.hero-card {
+  background: var(--g-dark);
+  border-radius: var(--r);
+  padding: 48px;
+  color: white;
+  position: relative; overflow: hidden;
+  margin-bottom: 24px;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-card::after {
+  content: '';
+  position: absolute; bottom: -120px; left: 30%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.hero-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8);
+  display: inline-block; padding: 5px 12px; border-radius: var(--r-pill);
+  margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);
+}
+.hero-title {
+  font-size: clamp(26px, 4vw, 44px); font-weight: 700; letter-spacing: -0.04em;
+  line-height: 1.1; max-width: 600px; margin-bottom: 14px;
+}
+.hero-body { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 480px; line-height: 1.65; }
+.hero-stats {
+  display: flex; gap: 0; margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px; flex-wrap: wrap;
+}
+.hero-stat {
+  flex: 1; min-width: 120px;
+  padding-right: 32px; margin-right: 32px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+.hero-stat-val {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.04em;
+  color: white; display: block; line-height: 1;
+}
+.hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 5px; }
+
+/* ── GRID ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gap { margin-bottom: 24px; }
+.gap-sm { margin-bottom: 12px; }
+
+/* ── METRIC CARDS ── */
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.metric {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 20px 22px;
+  border: 1px solid var(--ink-06);
+  position: relative; overflow: hidden;
+}
+.metric-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-40); margin-bottom: 10px; }
+.metric-val { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1; }
+.metric-sub { font-size: 11px; color: var(--ink-40); margin-top: 5px; }
+.metric-accent { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--g); }
+.metric-accent.sand { background: var(--sand); }
+.metric-accent.rust { background: var(--rust); }
+.metric-accent.blue { background: var(--blue); }
+.metric-green { background: var(--g-dark); color: white; }
+.metric-green .metric-label { color: rgba(255,255,255,0.5); }
+.metric-green .metric-val { color: white; }
+.metric-green .metric-sub { color: rgba(255,255,255,0.5); }
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  border: 1px solid var(--ink-06);
+  overflow: hidden;
+}
+.card-body { padding: 24px; }
+.card-title {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+  color: var(--ink-40); margin-bottom: 18px;
+}
+
+/* ── LIST ITEMS ── */
+.li {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ink-06);
+  font-size: 13px; line-height: 1.55; color: var(--ink-70);
+}
+.li:last-child { border-bottom: none; padding-bottom: 0; }
+.li:first-child { padding-top: 0; }
+.li-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 8px;
+}
+.li strong { color: var(--ink); font-weight: 600; }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 3px 9px; border-radius: var(--r-pill); letter-spacing: 0.01em;
+}
+.tg { background: var(--g-soft); color: var(--g-dark); }
+.ta { background: var(--sand-soft); color: #6B4A20; }
+.tr { background: var(--rust-soft); color: #7A2E10; }
+.tb { background: var(--blue-soft); color: #1A3A66; }
+.tp { background: var(--purple-soft); color: #3A2A6A; }
+.tn { background: var(--ink-06); color: var(--ink-70); }
+
+/* ── PROGRESS ── */
+.prog-item { margin-bottom: 14px; }
+.prog-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.prog-label { color: var(--ink-70); font-weight: 500; }
+.prog-val { font-weight: 700; color: var(--g); }
+.prog-track { height: 5px; background: var(--ink-06); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--g), var(--g-mid)); }
+
+/* ── TIERS ── */
+.tier {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px; border-radius: var(--r-sm);
+  margin-bottom: 10px;
+}
+.tier:last-child { margin-bottom: 0; }
+.tier-pill {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: var(--r-pill); flex-shrink: 0;
+  min-width: 60px; text-align: center;
+}
+.tier-body { font-size: 13px; color: var(--ink); line-height: 1.45; }
+.tier-sub { font-size: 11px; color: var(--ink-40); margin-top: 3px; }
+
+/* ── SIGNAL TABLE ── */
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink-12); border-radius: var(--r-sm); overflow: hidden; margin-top: 14px; }
+.signal-cell { padding: 14px 16px; background: var(--white); }
+.signal-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.signal-good .signal-label { color: var(--g); }
+.signal-bad .signal-label { color: var(--rust); }
+.signal-text { font-size: 12px; line-height: 1.5; color: var(--ink-70); }
+
+/* ── PRODUCT CARD ── */
+.pcard { background: var(--white); border-radius: var(--r); border: 1px solid var(--ink-06); overflow: hidden; margin-bottom: 12px; }
+.pcard:last-child { margin-bottom: 0; }
+.pcard-head { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ink-06); }
+.pcard-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.pcard-body { padding: 18px 20px; display: grid; grid-template-columns: 90px 1fr; gap: 8px 16px; }
+.pcard-key { font-size: 11px; color: var(--ink-40); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px; }
+.pcard-val { font-size: 12.5px; color: var(--ink-70); line-height: 1.5; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px; background: var(--ink-12); }
+.tl-item { position: relative; margin-bottom: 28px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot { position: absolute; left: -22px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--g); border: 3px solid var(--canvas); }
+.tl-phase { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--g); margin-bottom: 4px; }
+.tl-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.tl-desc { font-size: 12px; color: var(--ink-40); line-height: 1.65; }
+
+/* ── INSIGHT BOX ── */
+.insight {
+  background: var(--g-xsoft);
+  border: 1px solid var(--g-soft);
+  border-radius: var(--r); padding: 20px 24px; margin-top: 20px;
+}
+.insight-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--g); margin-bottom: 8px; }
+.insight p { font-size: 13px; color: var(--g-dark); line-height: 1.65; }
+
+.warn {
+  background: var(--sand-soft);
+  border: 1px solid rgba(168,144,112,0.25);
+  border-radius: var(--r); padding: 16px 20px; margin-top: 16px;
+}
+.warn p { font-size: 12.5px; color: #5A3E20; line-height: 1.65; }
+
+/* ── COMPARE TABLE ── */
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.comp-table th {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-40); padding: 10px 14px; text-align: left;
+  border-bottom: 1px solid var(--ink-12); background: var(--ink-06);
+}
+.comp-table td {
+  padding: 12px 14px; border-bottom: 1px solid var(--ink-06);
+  color: var(--ink-70); vertical-align: top; line-height: 1.5;
+}
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: var(--ink-06); }
+
+/* ── CARICOM TABLE ── */
+.car-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.car-table th {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-40); padding: 10px 16px; text-align: left;
+  border-bottom: 1px solid var(--ink-12); background: var(--ink-06);
+}
+.car-table td {
+  padding: 11px 16px; border-bottom: 1px solid var(--ink-06);
+  color: var(--ink-70); vertical-align: middle; line-height: 1.4;
+}
+.car-table tr:last-child td { border-bottom: none; }
+.car-table tr:hover td { background: var(--g-xsoft); }
+.car-table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* ── SECTION DIVIDER ── */
+.sec-label {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--ink-40); padding: 6px 0; margin: 28px 0 12px;
+  border-top: 1px solid var(--ink-12); padding-top: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--ink-12); }
+
+/* ── RISK ITEM ── */
+.risk-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px solid var(--ink-06);
+}
+.risk-item:last-child { border-bottom: none; }
+.risk-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+}
+.risk-text { font-size: 13px; color: var(--ink); font-weight: 600; }
+.risk-sub { font-size: 12px; color: var(--ink-40); margin-top: 2px; line-height: 1.5; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .topbar { display: flex; }
+  .mobile-drawer { display: flex; }
+  .main { margin-left: 0; padding-top: 56px; }
+  .section { padding: 28px 20px 60px; }
+  .g4 { grid-template-columns: 1fr 1fr; }
+  .metric-row { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr; }
+  .hero-card { padding: 28px; }
+  .hero-stats { gap: 20px; }
+  .hero-stat { border-right: none; padding-right: 0; margin-right: 0; flex: 0 0 calc(50% - 10px); }
+  .page-header { flex-direction: column; align-items: flex-start; }
+  .pcard-body { grid-template-columns: 80px 1fr; }
+}
+@media (max-width: 600px) {
+  .g2, .g3, .g4, .metric-row { grid-template-columns: 1fr; }
+  .hero-stat { flex: 0 0 100%; }
+  .signal-grid { grid-template-columns: 1fr; }
+  .comp-table { font-size: 11px; }
+  .comp-table th, .comp-table td { padding: 8px 10px; }
+  .car-table th, .car-table td { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-dot">
+        <svg viewBox="0 0 14 14"><path d="M7 1C3.69 1 1 3.69 1 7s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 9c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">Caribbean Paper</div>
+        <div class="logo-sub">Strategy Report</div>
+      </div>
+    </div>
+    <div class="sidebar-badge">FMCG · Caribe 2025</div>
+  </div>
+  <nav class="nav-list" id="sidebar-nav">
+    <button class="nav-item active" onclick="show('overview',this)">
+      <div class="nav-icon">◈</div>
+      <span class="nav-label">Resumen</span>
+      <span class="nav-num">1</span>
+    </button>
+    <button class="nav-item" onclick="show('industria',this)">
+      <div class="nav-icon">◎</div>
+      <span class="nav-label">Industria</span>
+      <span class="nav-num">2</span>
+    </button>
+    <button class="nav-item" onclick="show('consumidor',this)">
+      <div class="nav-icon">◈</div>
+      <span class="nav-label">Consumidor</span>
+      <span class="nav-num">3</span>
+    </button>
+    <button class="nav-item" onclick="show('benchmarks',this)">
+      <div class="nav-icon">◎</div>
+      <span class="nav-label">Benchmarks</span>
+      <span class="nav-num">4</span>
+    </button>
+    <button class="nav-item" onclick="show('trade',this)">
+      <div class="nav-icon">◈</div>
+      <span class="nav-label">Trade</span>
+      <span class="nav-num">5</span>
+    </button>
+    <button class="nav-item" onclick="show('productos',this)">
+      <div class="nav-icon">◎</div>
+      <span class="nav-label">Productos</span>
+      <span class="nav-num">6</span>
+    </button>
+    <button class="nav-item" onclick="show('caricom',this)">
+      <div class="nav-icon">◈</div>
+      <span class="nav-label">CARICOM</span>
+      <span class="nav-num">7</span>
+    </button>
+    <button class="nav-item" onclick="show('estrategia',this)">
+      <div class="nav-icon">◎</div>
+      <span class="nav-label">Estrategia</span>
+      <span class="nav-num">8</span>
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <p>Análisis estratégico interno.<br>Trinidad &amp; Tobago · 2025</p>
+  </div>
+</aside>
+
+<!-- ── MOBILE TOPBAR ── -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="topbar-logo-dot">
+      <svg viewBox="0 0 14 14"><path d="M7 1C3.69 1 1 3.69 1 7s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 9c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+    </div>
+    Caribbean Paper
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- ── MOBILE DRAWER ── -->
+<nav class="mobile-drawer" id="mobile-drawer">
+  <button class="nav-item active" onclick="show('overview',this);closeMenu()">
+    <span class="nav-label">1 — Resumen</span>
+  </button>
+  <button class="nav-item" onclick="show('industria',this);closeMenu()">
+    <span class="nav-label">2 — Industria</span>
+  </button>
+  <button class="nav-item" onclick="show('consumidor',this);closeMenu()">
+    <span class="nav-label">3 — Consumidor</span>
+  </button>
+  <button class="nav-item" onclick="show('benchmarks',this);closeMenu()">
+    <span class="nav-label">4 — Benchmarks</span>
+  </button>
+  <button class="nav-item" onclick="show('trade',this);closeMenu()">
+    <span class="nav-label">5 — Trade Marketing</span>
+  </button>
+  <button class="nav-item" onclick="show('productos',this);closeMenu()">
+    <span class="nav-label">6 — Productos</span>
+  </button>
+  <button class="nav-item" onclick="show('caricom',this);closeMenu()">
+    <span class="nav-label">7 — CARICOM</span>
+  </button>
+  <button class="nav-item" onclick="show('estrategia',this);closeMenu()">
+    <span class="nav-label">8 — Estrategia</span>
+  </button>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div class="section active" id="s-overview">
+  <div class="hero-card anim-1">
+    <div class="hero-tag">Análisis Estratégico FMCG · Caribe 2025</div>
+    <h1 class="hero-title">Papel Tissue en<br>el Caribe</h1>
+    <p class="hero-body">Empresa con planta propia en Trinidad y Tobago. Distribución CARICOM. Una ventana de 3–5 años para posicionarse como líder regional antes de que llegue capital institucional.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-val">$94B</span><span class="hero-stat-label">Mercado global tissue 2024</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">4.2%</span><span class="hero-stat-label">CAGR proyectado 2024–29</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">15</span><span class="hero-stat-label">Países miembros CARICOM</span></div>
+      <div class="hero-stat"><span class="hero-stat-val">$1</span><span class="hero-stat-label">Precio psicológico clave</span></div>
+    </div>
+  </div>
+
+  <div class="metric-row anim-2">
+    <div class="metric"><div class="metric-accent rust"></div><div class="metric-label">Concentración actual</div><div class="metric-val">60%</div><div class="metric-sub">Ventas en un solo mercado</div></div>
+    <div class="metric"><div class="metric-accent"></div><div class="metric-label">Producto estrella</div><div class="metric-val">$1</div><div class="metric-sub">Rollo papel higiénico</div></div>
+    <div class="metric"><div class="metric-accent sand"></div><div class="metric-label">Ahorro vs importado</div><div class="metric-val">25–40%</div><div class="metric-sub">Planta propia en TT</div></div>
+    <div class="metric metric-green"><div class="metric-label">Objetivo diversificación</div><div class="metric-val">40/60</div><div class="metric-sub">Mercado principal / Resto Caribe</div></div>
+  </div>
+
+  <div class="g2 anim-3">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Fortalezas del negocio hoy</div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Planta propia en TT</strong> — La barrera de entrada más costosa ($5–20M+) ya está superada.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Rollo $1 establecido</strong> — Demanda probada en mercado popular. Base para construir marca.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Lead time 3–5 días</strong> — Vs 4–8 semanas importado desde Asia o USA.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Acceso CARICOM</strong> — 15 países miembros sin arancel desde Trinidad.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Apertura total de portafolio</strong> — Empresa en construcción = sin legados que frenar la innovación.</div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Riesgos inmediatos</div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><strong>Sin marca definida</strong> — Cada mes sin marca es un mes construyendo la marca del competidor.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><strong>Concentración en un mercado</strong> — Un cambio regulatorio o competidor puede cortar el negocio.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Private label creciente</strong> — Massy y Cost-U-Less expandiendo marcas propias en tissue.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Distribución no escalada</strong> — Posibles relaciones personales en lugar de sistemas reales.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Capacidad de planta desconocida</strong> — No saber el % de uso es no saber a qué velocidad puedes crecer.</div></div>
+    </div></div>
+  </div>
+
+  <div class="insight anim-4">
+    <div class="insight-label">La oportunidad central</div>
+    <p>El mercado de tissue en el Caribe está subatendido por locales y mal cubierto por las multinacionales. Esta empresa tiene una ventana de 3–5 años para posicionarse como líder regional antes de que llegue capital institucional. Esa ventana no es indefinida.</p>
+  </div>
+</div>
+
+<!-- ══════════════ INDUSTRIA ══════════════ -->
+<div class="section" id="s-industria">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 2</div>
+      <h2 class="page-title">Industria y categoría</h2>
+      <p class="page-desc">El papel tissue es esencial y resistente a ciclos económicos. Su dinámica en emergentes difiere radicalmente del mercado desarrollado.</p>
+    </div>
+  </div>
+
+  <div class="metric-row anim-2">
+    <div class="metric"><div class="metric-accent"></div><div class="metric-label">Mercado global 2024</div><div class="metric-val">$94B</div></div>
+    <div class="metric"><div class="metric-accent sand"></div><div class="metric-label">CAGR 2024–2029</div><div class="metric-val">4.2%</div></div>
+    <div class="metric metric-green"><div class="metric-label">Ahorro planta propia</div><div class="metric-val">25–40%</div><div class="metric-sub">vs importado</div></div>
+    <div class="metric"><div class="metric-accent blue"></div><div class="metric-label">Lead time local</div><div class="metric-val">3–5d</div><div class="metric-sub">vs 4–8 semanas importado</div></div>
+  </div>
+
+  <div class="g2 anim-3 gap">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Principales competidores</div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><strong>Kimberly-Clark</strong> (Kleenex, Scott) — Mayor presencia en Caribe. Precio medio-alto. <span class="tag tr">Competidor #1</span></div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>P&G</strong> (Charmin, Bounty) — Fuerte en LATAM continental. Débil en Caribe insular.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Essity</strong> (Tork) — Relevante en institucional. Débil en retail caribeño.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Caribbean Paper (Jamaica)</strong> — Competencia regional directa. Misma categoría y geografía. <span class="tag tg">Vigilar</span></div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Tendencias clave</div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Value-for-money domina</strong> — El consumidor emergente no busca el más barato; busca el que "rinde más".</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Formatos pequeños creciendo</strong> — Unitarios y 4-pack permiten precio de entrada bajo.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><strong>Private label en ascenso</strong> — Massy, Cost-U-Less expandiendo marcas propias. Amenaza real en supermercados.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Post-COVID higiene</strong> — Mayor conciencia de limpieza abre espacio a claims funcionales.</div></div>
+    </div></div>
+  </div>
+
+  <div class="card anim-4"><div class="card-body">
+    <div class="card-title">Ventajas de tener planta propia en Trinidad y Tobago</div>
+    <div class="g2">
+      <div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>Costo de producción <strong>25–40% menor</strong> que importar de USA o Europa.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Flexibilidad de SKU</strong> — Puedes hacer formatos específicos sin mínimos de proveedor externo.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Lead time 3–5 días</strong> a mercados cercanos vs 4–8 semanas desde Asia.</div></div>
+      </div>
+      <div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>CARICOM preferencial</strong> — 15 países miembros sin arancel desde TT.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Hub logístico natural</strong> — TT es el centro del Caribe sur y oriental.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Barrera ya superada</strong> — Capital inicial de planta ($5M–$20M+) ya invertido.</div></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══════════════ CONSUMIDOR ══════════════ -->
+<div class="section" id="s-consumidor">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 3</div>
+      <h2 class="page-title">Comportamiento del consumidor</h2>
+      <p class="page-desc">Patrones de compra específicos que determinan el éxito o fracaso de cualquier producto en el mercado popular del Caribe.</p>
+    </div>
+  </div>
+
+  <div class="metric-row anim-2">
+    <div class="metric"><div class="metric-accent"></div><div class="metric-label">Frecuencia de compra</div><div class="metric-val">2–3×</div><div class="metric-sub">Por semana en colmado</div></div>
+    <div class="metric"><div class="metric-accent sand"></div><div class="metric-label">Ticket promedio</div><div class="metric-val">$3–8</div><div class="metric-sub">Canal tradicional</div></div>
+    <div class="metric metric-green"><div class="metric-label">Precio psicológico</div><div class="metric-val">$1</div><div class="metric-sub">Umbral de compra de impulso</div></div>
+    <div class="metric"><div class="metric-accent blue"></div><div class="metric-label">Canal tradicional</div><div class="metric-val">60–75%</div><div class="metric-sub">Del volumen total</div></div>
+  </div>
+
+  <div class="card anim-3 gap"><div class="card-body">
+    <div class="card-title">¿Qué valora realmente el consumidor? — jerarquía real</div>
+    <div class="prog-item"><div class="prog-header"><span class="prog-label">Precio accesible (formato $1)</span><span class="prog-val">95%</span></div><div class="prog-track"><div class="prog-fill" style="width:95%"></div></div></div>
+    <div class="prog-item"><div class="prog-header"><span class="prog-label">Rendimiento / no se rompe</span><span class="prog-val">85%</span></div><div class="prog-track"><div class="prog-fill" style="width:85%"></div></div></div>
+    <div class="prog-item"><div class="prog-header"><span class="prog-label">Disponibilidad constante</span><span class="prog-val">80%</span></div><div class="prog-track"><div class="prog-fill" style="width:80%"></div></div></div>
+    <div class="prog-item"><div class="prog-header"><span class="prog-label">Suavidad / textura</span><span class="prog-val">60%</span></div><div class="prog-track"><div class="prog-fill" style="width:60%"></div></div></div>
+    <div class="prog-item"><div class="prog-header"><span class="prog-label">Marca reconocible</span><span class="prog-val">35%</span></div><div class="prog-track"><div class="prog-fill" style="width:35%"></div></div></div>
+    <div class="prog-item" style="margin-bottom:0"><div class="prog-header"><span class="prog-label">Sostenibilidad / eco</span><span class="prog-val">10%</span></div><div class="prog-track"><div class="prog-fill" style="width:10%"></div></div></div>
+    <p style="font-size:10px;color:var(--ink-40);margin-top:12px;">Estimación basada en comportamiento observado en mercados equivalentes (Jamaica, RD, Guyana). No es estudio formal.</p>
+  </div></div>
+
+  <div class="g2 anim-4">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Canal tradicional — colmado / rum shop / parlour</div>
+      <span class="tag tg" style="margin-bottom:14px;display:inline-block">60–75% del volumen</span>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>Compra 1–4 unidades por visita. <strong>Necesidad inmediata, no stock.</strong></div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>El dueño del negocio es el influenciador clave — recomienda lo que le deja <strong>mejor margen.</strong></div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>Espacio limitado: máximo 2–3 SKUs de tissue por categoría.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Danglers</strong> son la herramienta ideal — comunican precio y producto sin depender del empaque ni del planograma.</div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Canal moderno — supermercados</div>
+      <span class="tag tb" style="margin-bottom:14px;display:inline-block">25–40% del volumen, mayor ticket</span>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>Compra semanal, formato más grande (4-pack, 6-pack).</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>Comparación directa con competidores en anaquel.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>Promociones y precio especial tienen alto impacto en decisión.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><strong>Riesgo:</strong> Requiere acuerdos comerciales y espacio de anaquel negociado.</div></div>
+    </div></div>
+  </div>
+
+  <div class="insight anim-5">
+    <div class="insight-label">Insight central del consumidor Caribe popular</div>
+    <p>El consumidor no quiere el papel más barato. Quiere el papel que "no me falla y puedo pagar hoy". Precio de $1 en la tienda de la esquina, que aguante un uso real, y que esté siempre ahí. La confiabilidad supera a la suavidad.</p>
+  </div>
+</div>
+
+<!-- ══════════════ BENCHMARKS ══════════════ -->
+<div class="section" id="s-benchmarks">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 4</div>
+      <h2 class="page-title">Benchmarks globales</h2>
+      <p class="page-desc">Tres regiones emergentes con dinámicas similares al Caribe ofrecen lecciones directamente aplicables.</p>
+    </div>
+  </div>
+
+  <div class="card anim-2 gap"><div class="card-body">
+    <div class="card-title">Comparativa por región</div>
+    <div style="overflow-x:auto">
+    <table class="comp-table">
+      <thead><tr><th>Región</th><th>Estrategia de precio</th><th>Formato más exitoso</th><th>Innovación clave</th><th>Aplicabilidad</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>LATAM</strong><br><span style="font-size:10px;color:var(--ink-40)">México, Colombia, RD, Perú</span></td>
+          <td>Precio único unitario ($0.50–$1.50). Packs "ahorro" en supermercado.</td>
+          <td>Rollo individual o 4-pack económico. "Doble hoja" como claim de valor.</td>
+          <td>Tissue con fragancia. Pack familiar 12–24 rollos con precio bloqueado.</td>
+          <td><span class="tag tg">Alta</span></td>
+        </tr>
+        <tr>
+          <td><strong>África</strong><br><span style="font-size:10px;color:var(--ink-40)">Nigeria, Ghana, Kenia</span></td>
+          <td>Sachet economy: por debajo de $0.30 por unidad mínima.</td>
+          <td>Paquetes de 10 pañuelos. Rollo de 1 hoja (no doble).</td>
+          <td>Tissue "antibacterial". Empaques con identidad local y colores culturales.</td>
+          <td><span class="tag ta">Media</span></td>
+        </tr>
+        <tr>
+          <td><strong>Asia</strong><br><span style="font-size:10px;color:var(--ink-40)">India, Filipinas, Indonesia</span></td>
+          <td>Penetración vía precio ultra-bajo + upgrade gradual. Dos segmentos separados.</td>
+          <td>Mini-packs 4–6 pañuelos. Pocket tissue como producto de entrada masiva.</td>
+          <td>Tissue "herbal" / "aloe vera". Private label dominante en canal moderno.</td>
+          <td><span class="tag tb">Media-alta</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div></div>
+
+  <div class="g3 anim-3">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Lección de LATAM <span class="tag tg">Alta</span></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>"Doble hoja = más rendimiento" justifica precio mayor sin perder al consumidor económico.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>Marcas como Rosal (Colombia) y Elite (México) ganaron con calidad consistente a precio medio-bajo.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div>El "pack familiar" crea fidelidad si el precio por rollo es claramente mejor que el individual.</div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Lección de África <span class="tag ta">Media</span></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div>El claim "antibacterial" / "higiénico" resonó post-COVID. El Caribe puede absorber este mensaje.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div>Empaques con identidad local (colores nacionales, iconos) aumentan identificación con la marca.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div>Sachet economy no aplica directamente pero el principio de precio de entrada ultra-bajo sí.</div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Lección de Asia <span class="tag tb">Media-alta</span></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>El pocket tissue fue el producto de entrada masiva. Precio muy bajo, volumen muy alto.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>Filipinas: marcas locales ganaron a multinacionales con distribución más profunda en canal informal.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div>India: segmento urbano-joven pagó 30–50% más por tissue con claim "soft/gentle".</div></div>
+    </div></div>
+  </div>
+
+  <div class="insight anim-4">
+    <div class="insight-label">Aprendizaje clave para el Caribe</div>
+    <p>Los mercados que ganaron no compitieron en precio puro ni en premium. Ganaron en el sweet spot: calidad perceptible + precio accesible + distribución profunda en canal informal. El modelo LATAM mid-tier es el más replicable aquí.</p>
+  </div>
+</div>
+
+<!-- ══════════════ TRADE ══════════════ -->
+<div class="section" id="s-trade">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 5</div>
+      <h2 class="page-title">Trade marketing y anaquel</h2>
+      <p class="page-desc">En el Caribe, el 60–70% de las decisiones de compra de tissue se toman en el punto de venta. El anaquel es el primer vendedor.</p>
+    </div>
+  </div>
+
+  <div class="card anim-2 gap"><div class="card-body">
+    <div class="card-title">Estructura de precio en anaquel — niveles</div>
+    <div class="tier" style="background:var(--rust-soft)">
+      <div class="tier-pill" style="background:var(--rust);color:white">GOOD</div>
+      <div><div class="tier-body"><strong>Economy / Genérico — Aquí debes dominar</strong></div><div class="tier-sub">Rollo individual: $0.75–$1.25 · Pack 4: $3.50–$4.50 · Sin marca fuerte establecida</div></div>
+    </div>
+    <div class="tier" style="background:var(--sand-soft)">
+      <div class="tier-pill" style="background:var(--sand);color:white">BETTER</div>
+      <div><div class="tier-body"><strong>Mid-tier / Marca regional — Objetivo a 12–18 meses</strong></div><div class="tier-sub">Rollo individual: $1.50–$2.50 · Pack 4: $5.50–$7.50 · Kimberly-Clark Scott, Caribbean Paper</div></div>
+    </div>
+    <div class="tier" style="background:var(--blue-soft)">
+      <div class="tier-pill" style="background:var(--blue);color:white">BEST</div>
+      <div><div class="tier-body"><strong>Premium — No tu terreno ahora</strong></div><div class="tier-sub">Rollo individual: $3+ · Pack 4: $10+ · Charmin, Cottonelle, Kleenex Premium</div></div>
+    </div>
+  </div></div>
+
+  <div class="g2 anim-3 gap">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Visibilidad en canal tradicional</div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Danglers</strong> — Colgantes en bordes de mostrador o gancho. Precio visible desde 2 metros sin depender del empaque ni del planograma.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Color dominante + contraste</strong> — El cerebro elige por color antes de leer. Funciona en entornos con poca luz.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Display gratuito al tendero</strong> — Exhibidor de cartón en mostrador. Costo bajo, visibilidad alta.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>Material POP</strong> — Calcomanía con logo en nevera o mostrador. El tendero acepta si recibe margen extra.</div></div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">Claims que funcionan vs los que no</div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><span class="tag tg">✓ Funcional</span> <strong>"Más hojas, más rendimiento"</strong> — impacto directo en percepción de valor.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><span class="tag tg">✓ Funcional</span> <strong>"Suave y resistente"</strong> — aspiracional + funcional a la vez.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--blue)"></div><div><span class="tag tb">✓ Emocional</span> <strong>"Hecho aquí, para ti"</strong> — orgullo local. Fuerte donde hay identidad nacional arraigada.</div></div>
+      <div class="li"><div class="li-dot" style="background:var(--rust)"></div><div><span class="tag tr">✗ Evitar</span> Claims de sostenibilidad / eco — no resuena en segmento popular ahora. Distrae del mensaje de valor.</div></div>
+    </div></div>
+  </div>
+
+  <div class="card anim-4"><div class="card-body">
+    <div class="card-title">Estrategia de margen para el tendero</div>
+    <div class="g3" style="margin-bottom:16px">
+      <div class="metric" style="border:1px solid var(--ink-06)"><div class="metric-label">Margen típico tendero</div><div class="metric-val">18–22%</div><div class="metric-sub">Categoría tissue estándar</div></div>
+      <div class="metric metric-green"><div class="metric-label">Margen objetivo a ofrecer</div><div class="metric-val">25–30%</div><div class="metric-sub">Para ganar recomendación activa</div></div>
+      <div class="metric" style="border:1px solid var(--ink-06)"><div class="metric-label">Extra por rollo</div><div class="metric-val">+$0.10–0.15</div><div class="metric-sub">= promotor sin costo adicional</div></div>
+    </div>
+    <div class="warn"><p>Si ofreces margen superior + producto de calidad aceptable, el tendero se convierte en promotor sin que pagues un vendedor. Esta estrategia fue clave para Bimbo en México y Polar en Venezuela en sus etapas tempranas.</p></div>
+  </div></div>
+</div>
+
+<!-- ══════════════ PRODUCTOS ══════════════ -->
+<div class="section" id="s-productos">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 6</div>
+      <h2 class="page-title">Oportunidades de producto</h2>
+      <p class="page-desc">Tres horizontes de desarrollo. Empieza por consolidar el core antes de extender o innovar.</p>
+    </div>
+  </div>
+
+  <div class="sec-label anim-2">A — Core · Optimizar lo existente</div>
+  <div class="g2 anim-2 gap">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--g-xsoft)">
+        <div><span class="tag tg">Core #1</span> <span class="pcard-title" style="margin-left:8px">Rollo $1 Mejorado</span></div>
+        <span class="tag tn">Bajo riesgo</span>
+      </div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Mantener precio $1, mejorar calidad percibida: más hojas por rollo, mejor resistencia en húmedo, empaque con color de marca dominante.</span>
+        <span class="pcard-key">Público</span><span class="pcard-val">Consumidor popular, adulto 25–55, compra en canal tradicional.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$0.90–$1.10 al consumidor · Margen tendero 28%</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Es el producto estrella. Blindarlo antes de innovar. Que nadie pueda decir que da más por el mismo precio.</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--g-xsoft)">
+        <div><span class="tag tg">Core #2</span> <span class="pcard-title" style="margin-left:8px">Servilletas Catering Pack</span></div>
+        <span class="tag tn">Quick win B2B</span>
+      </div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Pack 200–500 servilletas para restaurantes, food trucks, eventos. Empaque simple, precio directo al negocio.</span>
+        <span class="pcard-key">Público</span><span class="pcard-val">Restaurantes, catering, eventos en TT. B2B de bajo ticket.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$2.50–$4.00 por pack 200u</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Usa capacidad existente. Canal B2B paga antes, predecible, no requiere marketing. La industria food service en el Caribe crece.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label anim-3">B — Extensión de línea · Bajo riesgo, nuevo volumen</div>
+  <div class="g3 anim-3 gap">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue-soft)"><span class="tag tb">Ext #1</span> <span class="pcard-title" style="margin-left:8px">Pack Familiar 4-Roller</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">4 rollos en poly-film con marca. Precio/rollo 12–15% menor que individual.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$3.75–$4.25 · Margen retail 22%</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Aumenta ticket y abre el canal moderno con mayor margen absoluto.</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue-soft)"><span class="tag tb">Ext #2</span> <span class="pcard-title" style="margin-left:8px">Pocket Tissue</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Mini paquete 6–8 pañuelos en sobre. En mostrador de caja junto a chicles.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$0.50–$0.75 · Margen 40–50%</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Precio de entrada ultra-bajo = trial masivo. Construye awareness de marca.</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--blue-soft)"><span class="tag tb">Ext #3</span> <span class="pcard-title" style="margin-left:8px">Papel Absorbente Doble Uso</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Papel de cocina con claim "extra absorbente". Sirve como servilleta Y cocina.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$1.25–$1.75 · Prima justificada por doble función</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Baja la barrera de entrada al papel de cocina en el segmento popular.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label anim-4">C — Innovación · Alto potencial</div>
+  <div class="g3 anim-4">
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple-soft)"><span class="tag tp">Inno #1</span> <span class="pcard-title" style="margin-left:8px">Línea "Fresh" con fragancia</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Tissue con fragancia discreta (lavanda, coco). El olor diferencia inmediatamente en anaquel.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$1.50–$2.00 · Prima 30–50%</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Crea subsegmento propio. Puerta de entrada al mid-tier sin competir directo con economy.</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple-soft)"><span class="tag tp">Inno #2</span> <span class="pcard-title" style="margin-left:8px">Hospitality Pack — Hoteles</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Rollo grande 500–800 hojas para hoteles, resorts, hospitales. Contrato trimestral.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">$8–$15 por caja 12 rollos</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Canal hotelero del Caribe importa de USA. Alternativa local: 2–5 días vs 6–8 semanas.</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-head" style="background:var(--purple-soft)"><span class="tag tp">Inno #3</span> <span class="pcard-title" style="margin-left:8px">Private Label para Retailers</span></div>
+      <div class="pcard-body">
+        <span class="pcard-key">Concepto</span><span class="pcard-val">Fabricar tissue con marca de Massy, Hi-Lo, Cost-U-Less. Sin inversión en marca.</span>
+        <span class="pcard-key">Precio</span><span class="pcard-val">Margen manufactura 15–25%</span>
+        <span class="pcard-key">Razón</span><span class="pcard-val">Usa capacidad ociosa. Caja predecible. Límite: máx 30% del volumen total.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CARICOM ══════════════ -->
+<div class="section" id="s-caricom">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 7</div>
+      <h2 class="page-title">CARICOM — Mapa de prioridades</h2>
+      <p class="page-desc">15 miembros plenos con acceso arancelario preferencial desde Trinidad y Tobago.</p>
+    </div>
+  </div>
+
+  <div class="metric-row anim-2">
+    <div class="metric"><div class="metric-accent"></div><div class="metric-label">Prioridad alta</div><div class="metric-val">2</div><div class="metric-sub">TT + mercado principal</div></div>
+    <div class="metric"><div class="metric-accent sand"></div><div class="metric-label">Prioridad media-alta</div><div class="metric-val">4</div><div class="metric-sub">Jamaica, Barbados, Surinam, Haití</div></div>
+    <div class="metric"><div class="metric-accent blue"></div><div class="metric-label">Premium / turismo</div><div class="metric-val">3</div><div class="metric-sub">Bahamas, Santa Lucía, Granada</div></div>
+    <div class="metric"><div class="metric-accent rust"></div><div class="metric-label">Secundario / ruta</div><div class="metric-val">6+</div><div class="metric-sub">Islas pequeñas Caribe oriental</div></div>
+  </div>
+
+  <div class="card anim-3 gap"><div class="card-body" style="padding:0">
+    <div style="overflow-x:auto">
+    <table class="car-table">
+      <thead><tr><th>País</th><th>Población</th><th>Prioridad</th><th>Nota comercial</th></tr></thead>
+      <tbody>
+        <tr><td>Trinidad y Tobago</td><td>1.4M</td><td><span class="tag tg">Base / planta</span></td><td>Mercado local + hub logístico. Primer mercado natural.</td></tr>
+        <tr><td>Jamaica</td><td>2.8M</td><td><span class="tag ta">Alta prioridad</span></td><td>Mayor mercado de consumo del Caribe anglófono. Massy, Hi-Lo fuerte.</td></tr>
+        <tr><td>Barbados</td><td>0.28M</td><td><span class="tag ta">Alta prioridad</span></td><td>Ingreso per cápita alto. Canal hotelero y turístico relevante.</td></tr>
+        <tr><td>Surinam</td><td>0.6M</td><td><span class="tag ta">Media-alta</span></td><td>Mismo perfil de consumidor que el mercado principal. Acceso fácil desde TT.</td></tr>
+        <tr><td>Haití</td><td>11.5M</td><td><span class="tag ta">Potencial alto / riesgo alto</span></td><td>Mayor población del Caribe. Inestabilidad política. Canal informal dominante.</td></tr>
+        <tr><td>Bahamas</td><td>0.4M</td><td><span class="tag tp">Premium / turismo</span></td><td>Turismo masivo. Canal hotelero. Consumidor paga más.</td></tr>
+        <tr><td>Santa Lucía</td><td>0.18M</td><td><span class="tag tp">Premium / turismo</span></td><td>Turismo de alto gasto. Pequeño volumen, buen margen institucional.</td></tr>
+        <tr><td>Granada</td><td>0.12M</td><td><span class="tag tp">Pequeño</span></td><td>Cercano a TT. Fácil de incluir en rutas de distribución existentes.</td></tr>
+        <tr><td>Belice</td><td>0.43M</td><td><span class="tag tn">Secundario</span></td><td>CARICOM pero logística diferente (limítrofe con México/Guatemala).</td></tr>
+        <tr><td>San Vicente y Granadinas</td><td>0.11M</td><td><span class="tag tn">Ruta</span></td><td>Cubrir con mismo distribuidor de Granada.</td></tr>
+        <tr><td>Antigua y Barbuda</td><td>0.1M</td><td><span class="tag tn">Ruta</span></td><td>Turismo importante. Bajo volumen como mercado standalone.</td></tr>
+        <tr><td>Dominica</td><td>0.07M</td><td><span class="tag tn">Menor</span></td><td>Cubrir solo si ya tienes distribución en la zona.</td></tr>
+        <tr><td>San Cristóbal y Nieves</td><td>0.05M</td><td><span class="tag tn">Menor</span></td><td>Mercado mínimo. Incluir en ruta, no como prioridad.</td></tr>
+        <tr><td>Montserrat</td><td>0.005M</td><td><span class="tag tn">Anecdótico</span></td><td>5,000 habitantes. Simbólico en volumen.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div></div>
+
+  <div class="card anim-4"><div class="card-body">
+    <div class="card-title">No-CARICOM pero relevantes — requieren análisis separado</div>
+    <div class="li"><div class="li-dot" style="background:var(--sand)"></div><div><strong>República Dominicana</strong> (11M) — Mercado enorme, sin acceso arancelario CARICOM. Requiere estrategia y estructura propia.</div></div>
+    <div class="li"><div class="li-dot" style="background:var(--ink-40)"></div><div><strong>Cuba</strong> (11M) — Mercado cerrado. No viable en el corto plazo.</div></div>
+    <div class="li"><div class="li-dot" style="background:var(--ink-40)"></div><div><strong>Puerto Rico</strong> (3.2M) — Regulación USA. Barreras de entrada más altas que cualquier CARICOM.</div></div>
+    <div class="li"><div class="li-dot" style="background:var(--ink-40)"></div><div><strong>Martinica / Guadalupe</strong> — Territorios franceses con regulación EU. Complejidad muy alta.</div></div>
+  </div></div>
+</div>
+
+<!-- ══════════════ ESTRATEGIA ══════════════ -->
+<div class="section" id="s-estrategia">
+  <div class="page-header anim-1">
+    <div>
+      <div class="page-eyebrow">Sección 8</div>
+      <h2 class="page-title">Estrategia — Primeros 12 meses</h2>
+      <p class="page-desc">La empresa tiene lo más difícil: planta propia y mercado inicial. Ahora necesita estructura, marca y expansión ordenada.</p>
+    </div>
+  </div>
+
+  <div class="g2 anim-2 gap">
+    <div class="card"><div class="card-body">
+      <div class="card-title">Hoja de ruta — 12 meses</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Mes 1–2 · Base</div>
+          <div class="tl-title">Definir la marca</div>
+          <div class="tl-desc">Nombre, logo y sistema de empaque antes de cualquier otra cosa. Sin marca no hay activo que construir. Mapear los 50 principales puntos de venta y asegurar presencia permanente.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Mes 2–4 · Portafolio</div>
+          <div class="tl-title">Lanzar Pocket Tissue y 4-Pack</div>
+          <div class="tl-desc">Dos SKUs de bajo riesgo que amplían cobertura de canal y ticket promedio. Mismo lenguaje visual que el producto estrella — consistencia desde el inicio.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Mes 3–5 · Distribución</div>
+          <div class="tl-title">Asociar distribuidor en 2 mercados nuevos</div>
+          <div class="tl-desc">Trinidad y Tobago (mercado natural, mismo país que la planta) y Barbados o Jamaica. Un distribuidor exclusivo por país con KPIs claros de cobertura.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Mes 5–8 · B2B</div>
+          <div class="tl-title">Activar canal institucional</div>
+          <div class="tl-desc">10–15 hoteles y restaurantes con propuesta de Catering Pack y Hospitality Pack. Mayor margen, sin inversión en punto de venta.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Mes 8–12 · Diferenciación</div>
+          <div class="tl-title">Piloto línea "Fresh"</div>
+          <div class="tl-desc">Con marca conocida, introducir tissue con fragancia en 20–30 puntos selectos. Validar si el consumidor paga la prima antes de escalar.</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div>
+      <div class="card gap"><div class="card-body">
+        <div class="card-title">Riesgos clave</div>
+        <div class="risk-item">
+          <div class="risk-icon" style="background:var(--rust-soft);color:var(--rust)">!</div>
+          <div><div class="risk-text">Sin marca definida</div><div class="risk-sub">Cada mes sin marca construye la marca del competidor. Prioridad absoluta #1.</div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-icon" style="background:var(--rust-soft);color:var(--rust)">!</div>
+          <div><div class="risk-text">Concentración excesiva</div><div class="risk-sub">Un cambio regulatorio o competidor local puede cortar el negocio. Diversificar en 18–24 meses.</div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-icon" style="background:var(--sand-soft);color:var(--sand)">~</div>
+          <div><div class="risk-text">Capacidad de planta desconocida</div><div class="risk-sub">Si el crecimiento supera la producción sin anticipación, se pierde espacio en anaquel.</div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-icon" style="background:var(--sand-soft);color:var(--sand)">~</div>
+          <div><div class="risk-text">Private label en ascenso</div><div class="risk-sub">Massy y Cost-U-Less expandiendo marcas propias. Amenaza creciente en canal moderno.</div></div>
+        </div>
+      </div></div>
+
+      <div class="card"><div class="card-body">
+        <div class="card-title">Quick wins — esta semana</div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Activar canal B2B</strong> — Ofrecer Catering Pack a 10 restaurantes. Cero inversión adicional, genera caja inmediata.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Mapear competencia en anaquel</strong> — Visitar 20 puntos de venta en TT. Fotografiar cómo está la categoría. Vale más que cualquier reporte comprado.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Instalar danglers</strong> — En puntos de venta del mercado principal esta semana. Visibilidad inmediata.</div></div>
+        <div class="li"><div class="li-dot" style="background:var(--g)"></div><div><strong>Hablar con 5 tenderos</strong> — Preguntarles qué tissue les da mejor margen y cuál recomiendan más. La respuesta vale oro.</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="insight anim-3">
+    <div class="insight-label">La oportunidad más grande</div>
+    <p>El Caribe vive un momento de transformación económica. La clase media está emergiendo en varios mercados y está dispuesta a pagar un poco más por productos que "se sientan mejor". Esta empresa tiene la ventana para ser la marca de papel tissue que ese consumidor adopte antes de que lleguen las multinacionales con presupuesto. Ese posicionamiento, una vez consolidado, es casi imposible de desplazar.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+
+  // update all matching nav items (sidebar + drawer)
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes("'" + id + "'")) {
+      btn.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+  const drawer = document.getElementById('mobile-drawer');
+  const burger = document.getElementById('hamburger');
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) {
+    drawer.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    drawer.classList.add('open');
+    burger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeMenu() {
+  document.getElementById('mobile-drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
